@@ -215,9 +215,16 @@ function Portfolio() {
         }}
       >
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#top" className="mono glow-hover text-sm font-bold tracking-widest">
-            {/* REPLACE WITH YOUR INITIALS/LOGO */}
-            [KKG]
+          <a
+            href="#top"
+            aria-label="Kevin Khyle Gepulle home"
+            className="glow-hover inline-flex items-center"
+          >
+            <img
+              src="/assets/icon/logo.png"
+              alt=""
+              className="h-10 w-20 object-contain invert"
+            />
           </a>
           <ul className="hidden items-center gap-6 md:flex md:gap-8">
             {NAV.map((n) => (
