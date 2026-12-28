@@ -23,13 +23,24 @@ const STACK = {
   Tools: ["Git", "GitHub", "VS Code", "Postman", "Figma"],
 };
 
-const PROJECTS = [
+type Project = {
+  id: string;
+  title: string;
+  desc: string;
+  tags: string[];
+  href: string;
+  image?: string;
+  status?: string;
+};
+
+const PROJECTS: Project[] = [
   {
     id: "01",
     title: "DISPATCH",
-    desc: "// A multi-platform emergency response system for a government client. Contributed to the web platform while primarily developing the React Native mobile application for emergency responders, supporting ambulance tracking and response coordination.",
+    desc: "// A government emergency response system featuring ambulance tracking and dispatcher coordination, with primary contributions to the React Native mobile app and web platform.",
     tags: ["React Native", "Laravel", "PHP", "MySQL"],
     href: "",
+    image: "/assets/images/1.png",
     status: "Private Deployment",
   },
   {
@@ -38,6 +49,7 @@ const PROJECTS = [
     desc: "// A QR-based attendance and workforce management system designed to streamline employee attendance monitoring, automate payout calculations, and manage leave requests.",
     tags: ["PHP", "MySQL"],
     href: "",
+    image: "/assets/images/3.png",
     status: "Academic Project",
   },
   {
@@ -46,8 +58,38 @@ const PROJECTS = [
     desc: "// An integrated inventory and point-of-sale system designed to simplify sales transactions, product management, stock monitoring, and inventory tracking.",
     tags: ["React", "Express.js", "MongoDB"],
     href: "https://github.com/iAmKevinKhyle/restar-combined",
+    image: "/assets/images/2.png",
   },
 ];
+
+function ProjectThumbnail({ id, image }: Pick<Project, "id" | "image">) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <div className="relative mb-6 aspect-[4/3] overflow-hidden border border-border bg-black">
+      <div
+        className="absolute inset-0 opacity-40 transition-opacity group-hover:opacity-70"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.15) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+      {image && !imageFailed && (
+        <img
+          src={image}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          onError={() => setImageFailed(true)}
+        />
+      )}
+      <div className="absolute inset-6 border border-white/30 transition-all group-hover:inset-4 group-hover:border-white" />
+      <div className="mono absolute bottom-3 left-3 text-[10px] uppercase tracking-widest text-muted-foreground">
+        /img/{id}
+      </div>
+    </div>
+  );
+}
 
 const EXPERIENCE = [
   {
@@ -289,21 +331,7 @@ function Portfolio() {
                   href={p.href}
                   className="block border border-border bg-card p-6 transition-all hover:border-white hover:shadow-[0_0_32px_rgba(255,255,255,0.08)]"
                 >
-                  {/* REPLACE WITH PROJECT IMAGE */}
-                  <div className="relative mb-6 aspect-[4/3] overflow-hidden border border-border bg-black">
-                    <div
-                      className="absolute inset-0 opacity-40 transition-opacity group-hover:opacity-70"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(to right, rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.15) 1px, transparent 1px)",
-                        backgroundSize: "24px 24px",
-                      }}
-                    />
-                    <div className="absolute inset-6 border border-white/30 transition-all group-hover:inset-4 group-hover:border-white" />
-                    <div className="mono absolute bottom-3 left-3 text-[10px] uppercase tracking-widest text-muted-foreground">
-                      /img/{p.id}
-                    </div>
-                  </div>
+                  <ProjectThumbnail id={p.id} image={p.image} />
 
                   <div className="mono mb-2 text-[11px] uppercase tracking-widest text-muted-foreground">
                     PROJECT_{p.id}
