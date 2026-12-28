@@ -69,13 +69,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Your Name — Full-Stack Developer Portfolio" },
+      { title: "Kevin Khyle Gepulle - Portfolio" },
       { name: "description", content: "Portfolio of a full-stack developer building digital architecture — projects, experience, and contact." },
-      { name: "author", content: "Your Name" },
-      { property: "og:title", content: "Your Name — Full-Stack Developer" },
+      { name: "author", content: "Kevin Khyle Gepulle" },
+      { property: "og:title", content: "Kevin Khyle Gepulle — Full-Stack Developer" },
       { property: "og:description", content: "Building digital architecture. Projects, experience, and contact." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

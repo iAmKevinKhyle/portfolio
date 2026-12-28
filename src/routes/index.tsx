@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Twitter, Mail, Instagram } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
@@ -18,62 +18,66 @@ const NAV = [
 ];
 
 const STACK = {
-  Frontend: ["React", "TypeScript", "Next.js", "Tailwind", "Vite", "Framer Motion"],
-  Backend: ["Node.js", "Postgres", "Redis", "tRPC", "Go", "Rust"],
-  Tools: ["Docker", "Kubernetes", "AWS", "Vercel", "Figma", "Linear"],
+  Frontend: ["React", "React Native", "TypeScript", "JavaScript", "Tailwind CSS"],
+  Backend: ["Node.js", "Express.js", "Laravel", "PHP", "MySQL", "MongoDB"],
+  Tools: ["Git", "GitHub", "VS Code", "Postman", "Figma"],
 };
 
 const PROJECTS = [
   {
     id: "01",
-    title: "Autonomous System",
-    desc: "// Distributed task orchestration engine with self-healing worker pools and sub-ms scheduling.",
-    tags: ["Rust", "Postgres", "gRPC"],
-    href: "#",
+    title: "DISPATCH",
+    desc: "// A multi-platform emergency response system for a government client. Contributed to the web platform while primarily developing the React Native mobile application for emergency responders, supporting ambulance tracking and response coordination.",
+    tags: ["React Native", "Laravel", "PHP", "MySQL"],
+    href: "",
+    status: "Private Deployment",
   },
   {
     id: "02",
-    title: "Neural Interface",
-    desc: "// Real-time collaborative canvas powered by CRDTs and edge-deployed inference workers.",
-    tags: ["TypeScript", "WebGL", "Cloudflare"],
-    href: "#",
+    title: "QTrack",
+    desc: "// A QR-based attendance and workforce management system designed to streamline employee attendance monitoring, automate payout calculations, and manage leave requests.",
+    tags: ["PHP", "MySQL"],
+    href: "",
+    status: "Academic Project",
   },
   {
     id: "03",
-    title: "Signal Protocol",
-    desc: "// End-to-end encrypted messaging layer with zero-knowledge relay architecture.",
-    tags: ["Go", "Noise", "WebRTC"],
-    href: "#",
+    title: "RESTAR",
+    desc: "// An integrated inventory and point-of-sale system designed to simplify sales transactions, product management, stock monitoring, and inventory tracking.",
+    tags: ["React", "Express.js", "MongoDB"],
+    href: "https://github.com/iAmKevinKhyle/restar-combined",
   },
 ];
 
 const EXPERIENCE = [
   {
-    role: "Senior Full-Stack Engineer",
-    company: "Nullspace Labs",
-    period: "2023 — Present",
+    role: "Mobile Application Developer",
+    company: "DISPATCH: Ambulance Tracking System — Capstone Project",
+    period: "2025 — 2026",
     points: [
-      "Led migration of the core platform to an edge-first architecture, cutting p95 latency by 62%.",
-      "Designed and shipped a self-serve API surface adopted by 12k+ developers.",
-      "Mentored a team of 5 engineers across frontend, backend, and infrastructure.",
+      "Primarily responsible for developing the React Native mobile application for emergency responders as part of the Version 2 development.",
+      "Collaborated with a teammate on improving the existing Laravel-based web platform for administrators and dispatchers.",
+      "Contributed to the development of a multi-platform emergency response system designed for ambulance tracking and response coordination.",
+      "Completed development of the Version 2 system as part of a fourth-year capstone project.",
     ],
   },
   {
     role: "Full-Stack Developer",
-    company: "Vector / Studio",
-    period: "2020 — 2023",
+    company: "RESTAR: Inventory Management & POS System — Final Project",
+    period: "2024 — 2025",
     points: [
-      "Built the initial product from zero to $4M ARR alongside a 3-person founding team.",
-      "Owned the design system, component library, and end-to-end product analytics.",
+      "Contributed to the development of an inventory management and point-of-sale system.",
+      "Worked on features designed to streamline sales transactions, product management, and inventory monitoring.",
     ],
   },
   {
-    role: "Software Engineer",
-    company: "Orbit Systems",
-    period: "2018 — 2020",
+    role: "Full-Stack Developer",
+    company: "QTrack: QR-Based Attendance System — Final Project",
+    period: "2023 — 2024",
     points: [
-      "Shipped a data pipeline processing 200M events/day with 99.99% durability.",
-      "Introduced typed contracts across services, eliminating a class of runtime errors.",
+      "Collaborated with another developer to build a QR-based attendance and workforce management system.",
+      "Contributed to features for attendance monitoring, automated payout calculations, and employee leave requests.",
+      "Participated in the development and handover of the system to a succeeding student development team.",
     ],
   },
 ];
@@ -125,13 +129,9 @@ function Section({
             <div className="mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
               {label}
             </div>
-            <div className="mono hidden text-xs text-muted-foreground md:block">
-              // scroll
-            </div>
+            <div className="mono hidden text-xs text-muted-foreground md:block">// scroll</div>
           </div>
-          <h2 className="mb-14 text-3xl font-semibold tracking-tight md:text-5xl">
-            {title}
-          </h2>
+          <h2 className="mb-14 text-3xl font-semibold tracking-tight md:text-5xl">{title}</h2>
           {children}
         </div>
       </div>
@@ -161,7 +161,7 @@ function Portfolio() {
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#top" className="mono glow-hover text-sm font-bold tracking-widest">
             {/* REPLACE WITH YOUR INITIALS/LOGO */}
-            [YN]
+            [KKG]
           </a>
           <ul className="flex items-center gap-6 md:gap-8">
             {NAV.map((n) => (
@@ -197,7 +197,8 @@ function Portfolio() {
 
             <p className="mono mt-10 max-w-xl text-sm text-muted-foreground md:text-base">
               {/* REPLACE WITH YOUR NAME AND NICHE */}
-              [Your Name] // Full-Stack Developer specializing in [Your Niche].
+              [Kevin Khyle Gepulle] // Full-Stack Developer building practical web and mobile
+              applications.
             </p>
 
             <div className="mt-12 flex flex-wrap items-center gap-4">
@@ -238,19 +239,21 @@ function Portfolio() {
             <div className="space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
               {/* REPLACE WITH YOUR BIO */}
               <p>
-                I'm a full-stack developer obsessed with the seam between
-                interface and infrastructure — where a rendered pixel meets a
-                packet on the wire. I build systems that feel inevitable:
-                minimal on the surface, uncompromising underneath.
+                I'm a fourth-year IT student and aspiring full-stack developer who enjoys turning
+                ideas into functional web and mobile applications. I focus on building practical
+                solutions, writing maintainable code, and creating applications that solve
+                real-world problems.
               </p>
               <p>
-                My work spans product engineering, developer tooling, and
-                platform design. I care about latency budgets, type safety,
-                and interfaces that respect the user's attention.
+                My experience spans frontend and backend development, working with technologies like
+                React, React Native, TypeScript, Laravel, Node.js, and MySQL. From point-of-sale
+                systems and attendance tracking to multi-platform ambulance tracking applications, I
+                enjoy exploring different technologies and building solutions that prioritize
+                functionality and usability.
               </p>
               <p className="mono text-sm text-foreground/80">
-                &gt; currently: building at [Company] and shipping side quests
-                after dark.
+                &gt; currently: sharpening my development skills, building projects, and preparing
+                for my first professional opportunity.
               </p>
             </div>
 
@@ -305,9 +308,7 @@ function Portfolio() {
                   <div className="mono mb-2 text-[11px] uppercase tracking-widest text-muted-foreground">
                     PROJECT_{p.id}
                   </div>
-                  <h3 className="mb-3 text-xl font-semibold tracking-tight">
-                    {p.title}
-                  </h3>
+                  <h3 className="mb-3 text-xl font-semibold tracking-tight">{p.title}</h3>
                   <p className="mono mb-5 text-xs leading-relaxed text-muted-foreground">
                     {p.desc}
                   </p>
@@ -337,7 +338,7 @@ function Portfolio() {
         </Section>
 
         {/* EXPERIENCE */}
-        <Section id="experience" label="[ 004 ] Experience" title="Timeline / trajectory.">
+        <Section id="experience" label="[ 004 ] Experience" title="Academic & Development Experience.">
           <ol className="relative border-l border-border pl-8 md:pl-12">
             {EXPERIENCE.map((e, i) => (
               <li key={i} className="group relative pb-14 last:pb-0">
@@ -346,12 +347,8 @@ function Portfolio() {
                   {e.period}
                 </div>
                 <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="text-xl font-semibold tracking-tight md:text-2xl">
-                    {e.role}
-                  </h3>
-                  <span className="mono text-sm text-muted-foreground">
-                    @ {e.company}
-                  </span>
+                  <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{e.role}</h3>
+                  <span className="mono text-sm text-muted-foreground">@ {e.company}</span>
                 </div>
                 <ul className="space-y-2 text-sm text-muted-foreground md:text-base">
                   {e.points.map((pt, j) => (
@@ -382,18 +379,18 @@ function Portfolio() {
 
             {/* REPLACE WITH YOUR EMAIL */}
             <a
-              href="mailto:hello@yourdomain.com"
+              href="mailto:gepulle.kevs@gmail.com"
               className="mono glow-hover mt-12 inline-flex items-center gap-3 border-b border-white/50 pb-1 text-lg tracking-wide hover:border-white md:text-2xl"
             >
               <Mail size={18} />
-              hello@yourdomain.com
+              gepulle.kevs@gmail.com
             </a>
 
             <ul className="mono mt-14 flex flex-wrap items-center justify-center gap-6 text-xs uppercase tracking-widest text-muted-foreground md:gap-10">
               {/* REPLACE WITH YOUR SOCIAL LINKS */}
               <li>
                 <a
-                  href="https://github.com/"
+                  href="https://github.com/iAmKevinKhyle"
                   target="_blank"
                   rel="noreferrer"
                   className="glow-hover inline-flex items-center gap-2 hover:text-foreground"
@@ -403,22 +400,12 @@ function Portfolio() {
               </li>
               <li>
                 <a
-                  href="https://linkedin.com/"
+                  href="https://www.instagram.com/kevin.gpl.v1"
                   target="_blank"
                   rel="noreferrer"
                   className="glow-hover inline-flex items-center gap-2 hover:text-foreground"
                 >
-                  <Linkedin size={14} /> LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://x.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="glow-hover inline-flex items-center gap-2 hover:text-foreground"
-                >
-                  <Twitter size={14} /> Twitter / X
+                  <Instagram size={14} /> Instagram
                 </a>
               </li>
             </ul>
@@ -426,7 +413,7 @@ function Portfolio() {
 
           <div className="border-t border-border">
             <div className="mono mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-6 text-[11px] uppercase tracking-widest text-muted-foreground md:flex-row">
-              <span>© {new Date().getFullYear()} [Your Name] — All systems nominal.</span>
+              <span>© {new Date().getFullYear()} [Kevin Khyle Gepulle] — All systems nominal.</span>
               <span>v1.0.0 // built with intent</span>
             </div>
           </div>
