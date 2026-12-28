@@ -39,7 +39,7 @@ const PROJECTS: Project[] = [
     title: "DISPATCH",
     desc: "// A government emergency response system featuring ambulance tracking and dispatcher coordination, with primary contributions to the React Native mobile app and web platform.",
     tags: ["React Native", "Laravel", "PHP", "MySQL"],
-    href: "",
+    href: "https://github.com/iAmKevinKhyle",
     image: "/assets/images/1.png",
     status: "Private Deployment",
   },
@@ -48,7 +48,7 @@ const PROJECTS: Project[] = [
     title: "QTrack",
     desc: "// A QR-based attendance and workforce management system designed to streamline employee attendance monitoring, automate payout calculations, and manage leave requests.",
     tags: ["PHP", "MySQL"],
-    href: "",
+    href: "https://github.com/iAmKevinKhyle/qtrack",
     image: "/assets/images/3.png",
     status: "Academic Project",
   },
@@ -329,6 +329,7 @@ function Portfolio() {
               <li key={p.id} className="group">
                 <a
                   href={p.href}
+                  target="_blank"
                   className="block border border-border bg-card p-6 transition-all hover:border-white hover:shadow-[0_0_32px_rgba(255,255,255,0.08)]"
                 >
                   <ProjectThumbnail id={p.id} image={p.image} />
