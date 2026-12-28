@@ -273,7 +273,7 @@ function Portfolio() {
               <span className="caret">// online</span>
             </div>
 
-            <h1 className="text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl md:text-8xl lg:text-9xl">
+            <h1 className="min-w-0 max-w-full wrap-anywhere text-[clamp(2rem,11vw,3rem)] font-black leading-[0.95] tracking-tight sm:text-6xl md:text-8xl lg:text-9xl">
               BUILDING
               <br />
               DIGITAL
