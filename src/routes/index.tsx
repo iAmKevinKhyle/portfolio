@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Github, Linkedin, Twitter, Mail, Instagram } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, Twitter, Mail, Instagram } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
@@ -262,6 +262,17 @@ function Portfolio() {
                 <ArrowUpRight
                   size={16}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+              <a
+                href="/assets/files/Kevin_Khyle_Gepulle_Resume.docx"
+                download="Kevin_Khyle_Gepulle_Resume.pdf"
+                className="mono group inline-flex items-center gap-3 border border-white/50 px-6 py-3 text-xs uppercase tracking-widest text-white transition-all hover:border-white hover:shadow-[0_0_24px_rgba(255,255,255,0.2)]"
+              >
+                Download Resume
+                <Download
+                  size={16}
+                  className="transition-transform group-hover:translate-y-0.5"
                 />
               </a>
             </div>
