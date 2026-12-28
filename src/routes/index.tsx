@@ -1,6 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Download, Github, Linkedin, Twitter, Mail, Instagram } from "lucide-react";
+import {
+  ArrowUpRight,
+  Download,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  Menu,
+  Twitter,
+  X,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
@@ -66,7 +76,7 @@ function ProjectThumbnail({ id, image }: Pick<Project, "id" | "image">) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <div className="relative mb-6 aspect-[4/3] overflow-hidden border border-border bg-black">
+    <div className="relative mb-6 aspect-4/3 overflow-hidden border border-border bg-black">
       <div
         className="absolute inset-0 opacity-40 transition-opacity group-hover:opacity-70"
         style={{
@@ -183,6 +193,7 @@ function Section({
 
 function Portfolio() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -199,13 +210,16 @@ function Portfolio() {
             ? "border-b border-border bg-black/70 backdrop-blur-md"
             : "border-b border-transparent"
         }`}
+        onKeyDown={(event) => {
+            if (event.key === "Escape") setMobileNavOpen(false);
+        }}
       >
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#top" className="mono glow-hover text-sm font-bold tracking-widest">
             {/* REPLACE WITH YOUR INITIALS/LOGO */}
             [KKG]
           </a>
-          <ul className="flex items-center gap-6 md:gap-8">
+          <ul className="hidden items-center gap-6 md:flex md:gap-8">
             {NAV.map((n) => (
               <li key={n.href}>
                 <a
@@ -217,7 +231,37 @@ function Portfolio() {
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            className="border border-white/30 p-2 text-foreground transition-colors hover:border-white md:hidden"
+            aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileNavOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileNavOpen((open) => !open)}
+          >
+            {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </nav>
+        {mobileNavOpen && (
+          <div
+            id="mobile-navigation"
+            className="border-t border-border bg-black/95 px-6 py-3 backdrop-blur-md md:hidden"
+          >
+            <ul className="mx-auto max-w-6xl divide-y divide-border">
+              {NAV.map((n) => (
+                <li key={n.href}>
+                  <a
+                    href={n.href}
+                    className="mono block py-4 text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
+                    onClick={() => setMobileNavOpen(false)}
+                  >
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </header>
 
       {/* HERO */}
@@ -382,7 +426,7 @@ function Portfolio() {
           <ol className="relative border-l border-border pl-8 md:pl-12">
             {EXPERIENCE.map((e, i) => (
               <li key={i} className="group relative pb-14 last:pb-0">
-                <span className="absolute -left-[5px] top-2 h-2 w-2 border border-white bg-black transition-all group-hover:bg-white group-hover:shadow-[0_0_16px_rgba(255,255,255,0.6)]" />
+                <span className="absolute -left-1.25 top-2 h-2 w-2 border border-white bg-black transition-all group-hover:bg-white group-hover:shadow-[0_0_16px_rgba(255,255,255,0.6)]" />
                 <div className="mono mb-3 text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
                   {e.period}
                 </div>
